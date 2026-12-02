@@ -1,0 +1,74 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-100);
+}
+
+@media (max-width: 559px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .link {
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  height: 100%;
+}
+
+/* внешний радиус 16, отступ 12: внутренний 4 */
+.cover {
+  border-radius: var(--radius-sm);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-75);
+  padding: 0 var(--space-50) var(--space-50);
+}
+
+.link {
+  color: var(--text);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 700;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2xl);
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-50);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.caret {
+  color: var(--text-faint);
+  font-size: var(--text-xl);
+  transition: transform var(--dur-move) var(--ease);
+}
+
+.card:hover .caret {
+  transform: translateX(var(--space-50));
+}

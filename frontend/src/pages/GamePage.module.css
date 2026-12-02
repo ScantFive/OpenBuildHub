@@ -1,0 +1,17 @@
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+.cover {
+  width: 96px;
+  flex: none;
+  padding: var(--space-75);
+  border-radius: var(--radius-lg);
+}
+
+.cover span {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}

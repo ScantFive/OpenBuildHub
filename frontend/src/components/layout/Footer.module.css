@@ -1,0 +1,40 @@
+.footer {
+  margin-top: var(--space-800);
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200) var(--space-400);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-400) var(--gutter);
+}
+
+.brand {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 700;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.note {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}

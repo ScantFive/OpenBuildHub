@@ -1,0 +1,12 @@
+.skeleton {
+  display: block;
+  background: var(--bg-raised);
+  border-radius: var(--radius-md);
+  animation: pulse 1600ms var(--ease) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}

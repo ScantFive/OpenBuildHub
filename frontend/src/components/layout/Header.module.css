@@ -1,0 +1,210 @@
+.header {
+  position: sticky;
+  top: var(--space-100);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  margin-top: var(--space-100);
+}
+
+/* компактная плавающая панель по центру, по размеру содержимого */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+  width: min(100%, 1120px);
+  padding: var(--space-75) var(--space-75) var(--space-75) var(--space-200);
+  background: rgba(31, 31, 31, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+}
+
+.logo {
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.desktopNav ul {
+  display: flex;
+  gap: var(--space-50);
+}
+
+.desktopNav a {
+  display: block;
+  padding: var(--space-50) var(--space-100);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.desktopNav a:hover {
+  color: var(--text);
+  background: var(--bg-raised);
+  text-decoration: none;
+}
+
+.desktopNav a.active {
+  color: var(--text);
+  background: var(--bg-strong);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-75);
+  margin-left: auto;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-75);
+  padding-left: var(--space-75);
+}
+
+.username {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+}
+
+.toggle {
+  position: relative;
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  cursor: pointer;
+}
+
+.toggleIcon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xl);
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    transform var(--dur-move) var(--ease);
+}
+
+.toggleHidden {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+/* полноэкранная мобильная панель */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  padding: 96px var(--gutter) var(--space-400);
+  background: rgba(24, 24, 24, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    visibility 0s linear var(--dur-fast);
+}
+
+.panelOpen {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-75);
+}
+
+.panel li {
+  opacity: 0;
+  transform: translateY(var(--space-300));
+  transition:
+    opacity var(--dur-move) var(--ease),
+    transform var(--dur-move) var(--ease);
+}
+
+.panelOpen li {
+  opacity: 1;
+  transform: none;
+}
+
+.panel a,
+.panel button {
+  display: block;
+  width: 100%;
+  padding: var(--space-100) var(--space-200);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--text);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel a.active {
+  background: var(--bg-raised);
+}
+
+@media (max-width: 799px) {
+  .desktopNav,
+  .user .username,
+  .loginButton {
+    display: none;
+  }
+
+  .toggle {
+    display: block;
+  }
+}
+
+@media (min-width: 800px) {
+  .panel {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  /* текст скрыт визуально, но остаётся именем кнопки для скринридеров */
+  .hideXs {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .user {
+    display: none;
+  }
+}

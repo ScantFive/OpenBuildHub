@@ -1,0 +1,10 @@
+node_modules
+dist
+storybook-static
+*.tsbuildinfo
+test-results
+playwright-report
+.env
+*.sqlite
+*.sqlite-journal
+*.db

@@ -1,0 +1,126 @@
+.card {
+  position: relative;
+  display: flex;
+  gap: var(--space-200);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-75);
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-75);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--text-muted);
+}
+
+.author {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.fork {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  padding: 0 var(--space-75);
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+.time {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  color: var(--text-faint);
+}
+
+.title {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.link {
+  color: var(--text);
+}
+
+/* вся карточка кликабельна, но в разметке ссылка одна */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2xl);
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--text-muted);
+}
+
+.stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-75);
+  margin-top: auto;
+  padding-top: var(--space-50);
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  padding: var(--space-25) var(--space-75);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+button.stat {
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+button.stat:hover {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.starred,
+button.starred:hover {
+  color: var(--star);
+}
+
+@media (max-width: 479px) {
+  .card > :first-child {
+    width: 56px !important;
+    height: 56px !important;
+    font-size: var(--text-2xl) !important;
+  }
+}

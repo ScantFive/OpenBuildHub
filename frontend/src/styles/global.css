@@ -1,0 +1,189 @@
+@import '@fontsource-variable/manrope';
+
+/* =========================================================================
+   Токены. Все цвета, размеры шрифтов, отступы и радиусы берутся отсюда.
+   Шкала шрифтов и отступов совпадает со шкалами Tailwind.
+   ========================================================================= */
+:root {
+  color-scheme: dark;
+
+  /* фоны: только плоские цвета из палитры тёмной темы */
+  --bg-base: #181818;
+  --bg-surface: #1f1f1f;
+  --bg-raised: #272727;
+  --bg-strong: #313131;
+  --bg-deep: #000000;
+
+  --border: #313131;
+  --border-strong: #4a4a4a;
+
+  --text: #f2f2f2;
+  --text-muted: #a8a8a8; /* 7.6:1 на --bg-surface */
+  --text-faint: #8c8c8c; /* 5.3:1 на --bg-surface */
+
+  --accent: #8fb4e3; /* текст-акцент, 8.6:1 на --bg-surface */
+  --accent-bg: #3d5f86; /* фон основной кнопки, белый текст 6.6:1 */
+  --accent-bg-hover: #4a6f99;
+  --accent-soft: #24303d;
+  --accent-border: #4f6f93;
+
+  --star: #f4c542;
+  --danger: #ff8a80;
+  --danger-bg: #3a2222;
+  --danger-border: #7a3a35;
+  --success: #81c995;
+  --success-bg: #1f3326;
+
+  --font: 'Manrope Variable', system-ui, sans-serif;
+
+  /* шкала шрифтов: размер / высота строки */
+  --text-xs: 0.75rem;
+  --leading-xs: 1rem;
+  --text-sm: 0.875rem;
+  --leading-sm: 1.25rem;
+  --text-base: 1rem;
+  --leading-base: 1.5rem;
+  --text-lg: 1.125rem;
+  --leading-lg: 1.75rem;
+  --text-xl: 1.25rem;
+  --leading-xl: 1.75rem;
+  --text-2xl: 1.5rem;
+  --leading-2xl: 2rem;
+  --text-3xl: 1.875rem;
+  --leading-3xl: 2.25rem;
+  --text-4xl: 2.25rem;
+  --leading-4xl: 2.5rem;
+  --text-5xl: 3rem;
+
+  /* отступы */
+  --space-25: 2px;
+  --space-50: 4px;
+  --space-75: 8px;
+  --space-100: 12px;
+  --space-200: 16px;
+  --space-300: 24px;
+  --space-400: 32px;
+  --space-500: 40px;
+  --space-600: 48px;
+  --space-700: 64px;
+  --space-800: 80px;
+  --space-900: 96px;
+
+  /* радиусы */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* движение */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 300ms;
+  --dur-move: 500ms;
+
+  --page-max: 1440px;
+  --gutter: var(--space-200);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-400);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --gutter: var(--space-700);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
